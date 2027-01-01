@@ -26,6 +26,8 @@ from openpyxl.worksheet.table import Table, TableStyleInfo
 from PIL import Image
 
 PROJECT_DIR = Path(__file__).resolve().parent
+# Ablage der .env innerhalb von OneDrive
+ONEDRIVE_ENV = "02 Fredi/6 Bücher & Kultur/02 Theater & Kultur/trello2html/.env"
 
 # Custom-Field-IDs und Dropdown-Werte des Trello-Boards
 DATE_FIELD_ID = "650eab393bb23cef7cc22a01"
@@ -295,14 +297,17 @@ def main():
     args = parser.parse_args()
     year = str(args.year)
 
+    # eine .env im Projekt geht vor, sonst gilt die auf OneDrive (übersteht einen Rechnerwechsel)
     load_env(PROJECT_DIR / ".env")
+    if os.environ.get("OneDrive"):
+        load_env(Path(os.environ["OneDrive"]) / ONEDRIVE_ENV)
     missing = [k for k in ("API_KEY", "TOKEN", "BOARD_ID") if not os.environ.get(k)]
     if missing:
         sys.exit(f"Bitte in .env eintragen: {', '.join(missing)}")
 
     fallback = str(PROJECT_DIR / "output")
-    year_dir = Path(os.environ.get("YEAR_DIR", fallback).replace("{year}", year))
-    all_dir = Path(os.environ.get("ALL_DIR", fallback))
+    year_dir = Path(os.path.expandvars(os.environ.get("YEAR_DIR", fallback)).replace("{year}", year))
+    all_dir = Path(os.path.expandvars(os.environ.get("ALL_DIR", fallback)))
     year_name = f"{year} Theater & Kultur"
     all_name = "Theater & Kultur Reviews"
     # das Gesamt-PDF wird jedes Mal neu geschrieben, ein Jahres-PDF nur mit --force
