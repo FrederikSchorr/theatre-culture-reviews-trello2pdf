@@ -1,8 +1,8 @@
-# theatre-culture-reviews-trello2html
+# theatre-culture-reviews-trello2pdf
 
 Meine Theater & Kultur Reviews aus Trello als PDF und Excel exportieren.
 
-[`trello2html.py`](trello2html.py) liest die Karten eines Trello-Boards (inkl. Titelbild und den
+[`trello2pdf.py`](trello2pdf.py) liest die Karten eines Trello-Boards (inkl. Titelbild und den
 Custom Fields "Datum" und "Sterne") und erzeugt daraus eine Übersicht mit eingebetteten Bildern,
 gruppiert nach Liste (bei allen Jahren zusätzlich nach Jahr).
 
@@ -15,7 +15,7 @@ pip install -r requirements.txt
 ```
 
 `.env.example` als `.env` kopieren und ausfüllen, entweder in den Projektordner oder auf OneDrive in
-einen Ordner namens `trello2html` (bis zu drei Ebenen tief, bleibt bei einem Rechnerwechsel erhalten).
+einen Ordner namens `trello2pdf` (bis zu drei Ebenen tief, bleibt bei einem Rechnerwechsel erhalten).
 In den Pfaden kann `%OneDrive%` verwendet werden.
 
 - `API_KEY`, `TOKEN`: unter https://trello.com/power-ups/admin erstellen
@@ -26,9 +26,9 @@ In den Pfaden kann `%OneDrive%` verwendet werden.
 ## Verwendung
 
 ```bash
-python trello2html.py               # Vorjahr + Gesamtübersicht über alle Jahre
-python trello2html.py 2026          # bestimmtes Jahr + Gesamtübersicht
-python trello2html.py 2026 --force  # vorhandenes Jahres-PDF überschreiben
+python trello2pdf.py               # Vorjahr + Gesamtübersicht über alle Jahre
+python trello2pdf.py 2026          # bestimmtes Jahr + Gesamtübersicht
+python trello2pdf.py 2026 --force  # vorhandenes Jahres-PDF überschreiben
 ```
 
 Die Gesamtübersicht (PDF und Excel) wird bei jedem Lauf neu aus Trello erzeugt; Änderungen direkt in der

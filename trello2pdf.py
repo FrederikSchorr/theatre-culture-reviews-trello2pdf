@@ -1,7 +1,7 @@
 """Theater & Kultur Reviews aus Trello als HTML und PDF exportieren.
 
-Aufruf:  python trello2html.py          (Vorjahr + Gesamtübersicht über alle Jahre)
-         python trello2html.py 2026     (bestimmtes Jahr + Gesamtübersicht)
+Aufruf:  python trello2pdf.py          (Vorjahr + Gesamtübersicht über alle Jahre)
+         python trello2pdf.py 2026     (bestimmtes Jahr + Gesamtübersicht)
 """
 
 import argparse
@@ -71,12 +71,12 @@ def load_env(path):
 
 
 def find_onedrive_env(max_depth=3):
-    """Sucht trello2html/.env auf OneDrive, höchstens max_depth Ordner tief."""
+    """Sucht trello2pdf/.env auf OneDrive, höchstens max_depth Ordner tief."""
     root = os.environ.get("OneDrive")
     if not root:
         return None
     for depth in range(max_depth + 1):
-        found = sorted(Path(root).glob("*/" * depth + "trello2html/.env"))
+        found = sorted(Path(root).glob("*/" * depth + "trello2pdf/.env"))
         if found:
             return found[0]
     return None
