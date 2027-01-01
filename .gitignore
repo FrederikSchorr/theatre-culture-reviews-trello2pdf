@@ -3,3 +3,6 @@
 *.html
 .ipynb_checkpoints/
 __pycache__/
+*.pdf
+*.xlsx
+output/

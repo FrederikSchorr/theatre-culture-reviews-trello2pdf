@@ -1,54 +1,37 @@
 # theatre-culture-reviews-trello2html
 
-Meine Theater & Kultur Reviews aus Trello in schönes HTML (und optional CSV) exportieren.
+Meine Theater & Kultur Reviews aus Trello als PDF und Excel exportieren.
 
-Das Jupyter Notebook [`Trello2HTML.ipynb`](Trello2HTML.ipynb) liest Karten von einem
-Trello-Board (inkl. Titelbild und den Custom Fields "Datum" und "Sterne") und erzeugt daraus
-eine hübsch formatierte HTML-Übersicht mit eingebetteten Bildern, gruppiert nach Liste und Jahr.
+[`trello2html.py`](trello2html.py) liest die Karten eines Trello-Boards (inkl. Titelbild und den
+Custom Fields "Datum" und "Sterne") und erzeugt daraus eine Übersicht mit eingebetteten Bildern,
+gruppiert nach Liste (bei allen Jahren zusätzlich nach Jahr).
 
-## Voraussetzungen
+## Einrichtung
 
-- Python 3
-- Ein Trello API Key + Token (kostenlos unter https://trello.com/power-ups/admin)
-- Die Board-ID des Trello-Boards, das exportiert werden soll
+Benötigt Python 3 sowie Edge oder Chrome (für das PDF).
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Zugangsdaten
+`.env.example` nach `.env` kopieren und ausfüllen:
 
-Das Notebook liest `API_KEY`, `TOKEN` und `BOARD_ID` aus Umgebungsvariablen — sind sie nicht
-gesetzt, fragt es beim Ausführen interaktiv danach:
-
-```bash
-export API_KEY="..."
-export TOKEN="..."
-export BOARD_ID="..."
-```
-
-Alternativ in einer lokalen `.env`-Datei (siehe `.gitignore`).
-
-### Empfohlen: GitHub Codespaces Secrets
-
-Dieses Repo enthält einen `.devcontainer`, damit es direkt in einem GitHub Codespace (inkl.
-Jupyter-Unterstützung in VS Code) läuft. Secrets dafür einmalig hinterlegen:
-
-1. Im Repo auf GitHub: **Settings → Secrets and variables → Codespaces**
-2. **New repository secret** für jeden der drei Werte anlegen:
-   `API_KEY`, `TOKEN`, `BOARD_ID`
-3. Codespace starten (**Code → Codespaces → Create codespace on main**)
-
-Die Secrets werden dort automatisch als Umgebungsvariablen bereitgestellt — der Code im Notebook
-(`os.environ.get(...)`) findet sie ohne weitere Anpassung.
+- `API_KEY`, `TOKEN`: unter https://trello.com/power-ups/admin erstellen
+- `BOARD_ID`: ID oder Kurzlink des Boards (der Teil nach `/b/` in der Board-URL)
+- `YEAR_DIR` (optional): Zielordner für das Jahres-PDF, `{year}` wird durch das Jahr ersetzt
+- `ALL_DIR` (optional): Zielordner für die Gesamtübersicht (PDF und Excel)
 
 ## Verwendung
 
-Notebook öffnen (im Codespace, lokal mit Jupyter, oder in Google Colab) und der Reihe nach
-ausführen. Am Ende entstehen:
+```bash
+python trello2html.py               # Vorjahr + Gesamtübersicht über alle Jahre
+python trello2html.py 2026          # bestimmtes Jahr + Gesamtübersicht
+python trello2html.py 2026 --force  # vorhandenes Jahres-PDF überschreiben
+```
 
-- eine HTML-Datei mit allen Reviews (Bilder eingebettet als Base64, direkt teilbar/druckbar)
-- optional eine CSV-Datei, wenn `YEAR = ""` (alle Jahre) gesetzt ist
+Die Gesamtübersicht (PDF und Excel) wird bei jedem Lauf neu aus Trello erzeugt; Änderungen direkt in der
+Excel-Datei gehen dabei verloren. Das HTML landet in `output/`, ebenso die
+PDFs, wenn keine Zielordner angegeben sind.
 
-Die Custom-Field-IDs (`DATE_FIELD_ID`, `STARS_FIELD_ID`) sowie die Sterne-Mapping-Tabelle im
-Notebook müssen einmalig an das eigene Trello-Board angepasst werden.
+Die Custom-Field-IDs, die Sterne-Zuordnung und die Reihenfolge der Listen stehen oben im Skript und
+müssen zum eigenen Board passen.
