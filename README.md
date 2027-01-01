@@ -14,9 +14,9 @@ Benötigt Python 3 sowie Edge oder Chrome (für das PDF).
 pip install -r requirements.txt
 ```
 
-`.env.example` als `.env` nach
-`OneDrive/02 Fredi/6 Bücher & Kultur/02 Theater & Kultur/trello2html/` (bleibt bei einem Rechnerwechsel erhalten) oder
-in den Projektordner kopieren und ausfüllen. In den Pfaden kann `%OneDrive%` verwendet werden.
+`.env.example` als `.env` kopieren und ausfüllen, entweder in den Projektordner oder auf OneDrive in
+einen Ordner namens `trello2html` (bis zu drei Ebenen tief, bleibt bei einem Rechnerwechsel erhalten).
+In den Pfaden kann `%OneDrive%` verwendet werden.
 
 - `API_KEY`, `TOKEN`: unter https://trello.com/power-ups/admin erstellen
 - `BOARD_ID`: ID oder Kurzlink des Boards (der Teil nach `/b/` in der Board-URL)

@@ -26,8 +26,6 @@ from openpyxl.worksheet.table import Table, TableStyleInfo
 from PIL import Image
 
 PROJECT_DIR = Path(__file__).resolve().parent
-# Ablage der .env innerhalb von OneDrive
-ONEDRIVE_ENV = "02 Fredi/6 Bücher & Kultur/02 Theater & Kultur/trello2html/.env"
 
 # Custom-Field-IDs und Dropdown-Werte des Trello-Boards
 DATE_FIELD_ID = "650eab393bb23cef7cc22a01"
@@ -70,6 +68,18 @@ def load_env(path):
             value = value.strip().strip("\"'")
             if value:
                 os.environ.setdefault(key.strip(), value)
+
+
+def find_onedrive_env(max_depth=3):
+    """Sucht trello2html/.env auf OneDrive, höchstens max_depth Ordner tief."""
+    root = os.environ.get("OneDrive")
+    if not root:
+        return None
+    for depth in range(max_depth + 1):
+        found = sorted(Path(root).glob("*/" * depth + "trello2html/.env"))
+        if found:
+            return found[0]
+    return None
 
 
 def trello_session():
@@ -299,8 +309,9 @@ def main():
 
     # eine .env im Projekt geht vor, sonst gilt die auf OneDrive (übersteht einen Rechnerwechsel)
     load_env(PROJECT_DIR / ".env")
-    if os.environ.get("OneDrive"):
-        load_env(Path(os.environ["OneDrive"]) / ONEDRIVE_ENV)
+    onedrive_env = find_onedrive_env()
+    if onedrive_env:
+        load_env(onedrive_env)
     missing = [k for k in ("API_KEY", "TOKEN", "BOARD_ID") if not os.environ.get(k)]
     if missing:
         sys.exit(f"Bitte in .env eintragen: {', '.join(missing)}")
